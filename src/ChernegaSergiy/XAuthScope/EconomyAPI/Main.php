@@ -19,14 +19,41 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\EconomyAPI;
 
-use pocketmine\plugin\PluginBase;
+use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use onebone\economyapi\EconomyAPI;
 
-final class Main extends PluginBase {
+use function is_bool;
+use function number_format;
 
-    protected function onEnable(): void {
-        $this->saveDefaultConfig();
-        $scopeConfig = ScopeConfig::fromConfig($this->getConfig());
+final class Main extends ScopePlugin {
 
-        $this->getServer()->getPluginManager()->registerEvents(new ScopeListener($scopeConfig), $this);
+    protected function getDefaultScopes(): array {
+        return [
+            "economy" => "economy",
+            "balance" => "economy:balance",
+        ];
+    }
+
+    protected function resolveScopes(FetchScopesEvent $event): void {
+        $economy = EconomyAPI::getInstance();
+        $money = $economy->myMoney($event->getPlayer() ?? $event->getUsername());
+
+        if (is_bool($money)) {
+            return;
+        }
+
+        $balance = (float) $money;
+
+        if ($this->scopes->isRequested($event, "economy")) {
+            $unit = $economy->getMonetaryUnit();
+            $this->scopes->set($event, "economy", [
+                "balance" => $balance,
+                "currency" => $unit,
+                "formatted" => $unit . number_format($balance, 2),
+            ]);
+        }
+
+        $this->scopes->set($event, "balance", $balance);
     }
 }
