@@ -1,5 +1,7 @@
 # XAuthEconomyAPI
 
+[![Build](https://github.com/xauth-ecosystem/xauth-scope-economyapi/actions/workflows/build.yml/badge.svg)](https://github.com/xauth-ecosystem/xauth-scope-economyapi/actions/workflows/build.yml)
+
 A PocketMine-MP 5 bridge plugin that exposes [EconomyAPI](https://github.com/ACM-PocketMine-MP/EconomyAPI) player balances to [xauthd](https://github.com/xauth-ecosystem/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
 
 Supports both online and offline players synchronously via `EconomyAPI::getInstance()->myMoney()`.
