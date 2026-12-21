@@ -1,0 +1,8 @@
+# Configure which OAuth2 scopes are exposed by XAuthEconomyAPI.
+scopes:
+  economy:
+    enabled: true
+    name: "economy"
+  balance:
+    enabled: true
+    name: "economy:balance"

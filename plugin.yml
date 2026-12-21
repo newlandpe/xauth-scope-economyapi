@@ -1,0 +1,10 @@
+name: XAuthEconomyAPI
+version: 1.0.0
+api: 5.0.0
+main: ChernegaSergiy\XAuthScope\EconomyAPI\Main
+author: ChernegaSergiy
+website: https://github.com/xauth-ecosystem/xauth-scope-economyapi
+description: XAuth Plugin Scope Provider bridge for EconomyAPI
+depend:
+  - XAuth
+  - EconomyAPI
