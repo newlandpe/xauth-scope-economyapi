@@ -25,10 +25,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\XAuthScope\EconomyAPI;
+namespace Newlandpe\XAuthScope\EconomyAPI;
 
-use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
-use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Newlandpe\XAuth\Presentation\Scope\ScopePlugin;
+use Newlandpe\XAuth\Domain\Event\FetchScopesEvent;
 use onebone\economyapi\EconomyAPI;
 
 use function is_bool;

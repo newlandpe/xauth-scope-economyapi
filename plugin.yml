@@ -1,8 +1,8 @@
 name: XAuthEconomyAPI
 version: 1.0.0
-main: ChernegaSergiy\XAuthScope\EconomyAPI\Main
+main: Newlandpe\XAuthScope\EconomyAPI\Main
 api: 5.0.0
 author: ChernegaSergiy
 description: "XAuth Plugin Scope Provider bridge for EconomyAPI."
-website: https://github.com/xauth-ecosystem/xauth-scope-economyapi
+website: https://github.com/newlandpe/xauth-scope-economyapi
 depend: ["XAuth", "EconomyAPI"]
