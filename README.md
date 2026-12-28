@@ -38,6 +38,8 @@ scopes:
 
 ## Installation
 
+Install the EconomyAPI scope extension on your server by following these steps:
+
 1. Ensure `XAuth` and `EconomyAPI` are installed on your server.
 2. Place `XAuthEconomyAPI.phar` into your `plugins/` directory.
 3. Restart the server and adjust `plugin_data/XAuthEconomyAPI/config.yml` if needed.
